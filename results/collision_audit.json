@@ -1,0 +1,274 @@
+{
+  "claim_scope": "Exact-collision counts cover every supplied vocabulary entry at each listed dtype. They do not prove injectivity for all possible strings.",
+  "source": "built-in toy vocabulary plus two long Devanagari probes",
+  "surface_codec_sha256": "279540c4605021789e0bb0c9ca639523902c69f1ed8ab4a52c795a7528ec5f10",
+  "v2_codec": {
+    "reference_pos_dim": 32,
+    "n_frequencies": 64,
+    "fingerprint_bits": 64,
+    "fingerprint_seed": 2027,
+    "fingerprint_seed_attempts": 1,
+    "fingerprint_seed_offset": 0,
+    "byte_codebook_coherence": 0.06653647869825363
+  },
+  "audits": [
+    {
+      "name": "kronecker",
+      "vocabulary_entries": 118,
+      "distinct_surfaces": 118,
+      "duplicate_surface_index_groups": [],
+      "code_dim": 8192,
+      "matrix_rank_float32": 83,
+      "effective_rank": 35.70549011230469,
+      "exact_collision_group_count": {
+        "float32": 1,
+        "float16": 1,
+        "bfloat16": 1
+      },
+      "exact_collision_groups": {
+        "float32": [
+          [
+            "कककककककककककअ",
+            "कककककककककककइ"
+          ]
+        ],
+        "float16": [
+          [
+            "कककककककककककअ",
+            "कककककककककककइ"
+          ]
+        ],
+        "bfloat16": [
+          [
+            "कककककककककककअ",
+            "कककककककककककइ"
+          ]
+        ]
+      },
+      "near_collisions": {
+        "complete": true,
+        "tokens_scanned": 118,
+        "maximum_distinct_surface_cosine": 1.0,
+        "top_pairs": [
+          {
+            "left": "कककककककककककअ",
+            "right": "कककककककककककइ",
+            "cosine": 1.0
+          },
+          {
+            "left": "compute",
+            "right": "computes",
+            "cosine": 0.9353708028793335
+          },
+          {
+            "left": "network",
+            "right": "networks",
+            "cosine": 0.9353683590888977
+          },
+          {
+            "left": "kernel",
+            "right": "kernels",
+            "cosine": 0.9258444905281067
+          },
+          {
+            "left": "signal",
+            "right": "signals",
+            "cosine": 0.9258441925048828
+          },
+          {
+            "left": "silent",
+            "right": "silents",
+            "cosine": 0.9258436560630798
+          },
+          {
+            "left": "binary",
+            "right": "binarys",
+            "cosine": 0.9258430004119873
+          },
+          {
+            "left": "memory",
+            "right": "memorys",
+            "cosine": 0.9258429408073425
+          },
+          {
+            "left": "listen",
+            "right": "listens",
+            "cosine": 0.9258428812026978
+          },
+          {
+            "left": "python",
+            "right": "pythons",
+            "cosine": 0.9258427619934082
+          }
+        ]
+      }
+    },
+    {
+      "name": "original_fourier_mixed",
+      "vocabulary_entries": 118,
+      "distinct_surfaces": 118,
+      "duplicate_surface_index_groups": [],
+      "code_dim": 128,
+      "matrix_rank_float32": 83,
+      "effective_rank": 22.85394287109375,
+      "exact_collision_group_count": {
+        "float32": 1,
+        "float16": 1,
+        "bfloat16": 1
+      },
+      "exact_collision_groups": {
+        "float32": [
+          [
+            "कककककककककककअ",
+            "कककककककककककइ"
+          ]
+        ],
+        "float16": [
+          [
+            "कककककककककककअ",
+            "कककककककककककइ"
+          ]
+        ],
+        "bfloat16": [
+          [
+            "कककककककककककअ",
+            "कककककककककककइ"
+          ]
+        ]
+      },
+      "near_collisions": {
+        "complete": true,
+        "tokens_scanned": 118,
+        "maximum_distinct_surface_cosine": 1.0,
+        "top_pairs": [
+          {
+            "left": "कककककककककककअ",
+            "right": "कककककककककककइ",
+            "cosine": 1.0
+          },
+          {
+            "left": "kenrel",
+            "right": "kernel",
+            "cosine": 0.8895841836929321
+          },
+          {
+            "left": "kernel",
+            "right": "kernels",
+            "cosine": 0.8877840042114258
+          },
+          {
+            "left": "compute",
+            "right": "comzute",
+            "cosine": 0.8874160051345825
+          },
+          {
+            "left": "signal",
+            "right": "singal",
+            "cosine": 0.8816119432449341
+          },
+          {
+            "left": "network",
+            "right": "networks",
+            "cosine": 0.8800513744354248
+          },
+          {
+            "left": "python",
+            "right": "pythons",
+            "cosine": 0.8796619772911072
+          },
+          {
+            "left": "kernel",
+            "right": "kerzel",
+            "cosine": 0.8796318173408508
+          },
+          {
+            "left": "signal",
+            "right": "signals",
+            "cosine": 0.8779944777488708
+          },
+          {
+            "left": "token",
+            "right": "tozen",
+            "cosine": 0.8779197931289673
+          }
+        ]
+      }
+    },
+    {
+      "name": "collision_safe_fourier_v2",
+      "vocabulary_entries": 118,
+      "distinct_surfaces": 118,
+      "duplicate_surface_index_groups": [],
+      "code_dim": 197,
+      "matrix_rank_float32": 118,
+      "effective_rank": 19.054237365722656,
+      "exact_collision_group_count": {
+        "float32": 0,
+        "float16": 0,
+        "bfloat16": 0
+      },
+      "exact_collision_groups": {
+        "float32": [],
+        "float16": [],
+        "bfloat16": []
+      },
+      "near_collisions": {
+        "complete": true,
+        "tokens_scanned": 118,
+        "maximum_distinct_surface_cosine": 0.9698635935783386,
+        "top_pairs": [
+          {
+            "left": "कककककककककककअ",
+            "right": "कककककककककककइ",
+            "cosine": 0.9698635935783386
+          },
+          {
+            "left": "network",
+            "right": "networks",
+            "cosine": 0.8862488865852356
+          },
+          {
+            "left": "compute",
+            "right": "computes",
+            "cosine": 0.8809782862663269
+          },
+          {
+            "left": "signal",
+            "right": "signals",
+            "cosine": 0.8794600367546082
+          },
+          {
+            "left": "kernel",
+            "right": "kernels",
+            "cosine": 0.876823365688324
+          },
+          {
+            "left": "python",
+            "right": "pythons",
+            "cosine": 0.8750671744346619
+          },
+          {
+            "left": "memory",
+            "right": "memorys",
+            "cosine": 0.8734453320503235
+          },
+          {
+            "left": "memory",
+            "right": "memzry",
+            "cosine": 0.8690130114555359
+          },
+          {
+            "left": "binary",
+            "right": "binarys",
+            "cosine": 0.8681744933128357
+          },
+          {
+            "left": "network",
+            "right": "netzork",
+            "cosine": 0.8669502139091492
+          }
+        ]
+      }
+    }
+  ]
+}

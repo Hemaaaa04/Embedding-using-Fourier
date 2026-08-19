@@ -1,0 +1,511 @@
+{
+  "warning": "Pedagogical synthetic next-token classification experiment; not evidence of full language-model quality.",
+  "config": {
+    "steps": 200,
+    "batch_size": 64,
+    "learning_rate": 0.002,
+    "d_model": 64,
+    "layers": 2,
+    "heads": 4,
+    "pos_dim": 16,
+    "n_frequencies": 64,
+    "fingerprint_bits": 64,
+    "fingerprint_scale": 0.15,
+    "length_scale": 0.1,
+    "mlp_hidden": 0,
+    "seed": 42,
+    "device": "auto",
+    "log_every": 200,
+    "spectrum_regularization_weight": 0.02,
+    "contrastive_weight": 0.05,
+    "contrastive_margin": 0.15,
+    "models": [
+      "dense",
+      "kronecker",
+      "fourier_full",
+      "fourier_low",
+      "fourier_mixed",
+      "fourier_v2_fixed",
+      "fourier_v2_learned",
+      "fourier_v2_learned_mlp"
+    ],
+    "output": "results/toy_results_v2.json"
+  },
+  "dataset": {
+    "vocabulary_size": 116,
+    "train_examples": 144,
+    "test_examples": 192,
+    "families": 16,
+    "surface_codec_sha256": "9d45097a8a6e15c3f8a5e5f9f0a9381782277a14fcb9364cd895329745526f44"
+  },
+  "diagnostics": {
+    "pair_cosines": {
+      "cat_act": {
+        "kronecker": 0.33284470438957214,
+        "fourier_full": 0.4931947588920593,
+        "fourier_low": 0.9537982940673828,
+        "fourier_mixed": 0.7391654849052429,
+        "fourier_v2_fixed": 0.7144452929496765
+      },
+      "network_insertion": {
+        "kronecker": 0.39979761838912964,
+        "fourier_full": 0.3619411587715149,
+        "fourier_low": 0.8868549466133118,
+        "fourier_mixed": 0.5715013742446899,
+        "fourier_v2_fixed": 0.6722537875175476
+      },
+      "angel_glean": {
+        "kronecker": -0.0012221959186717868,
+        "fourier_full": 0.15112879872322083,
+        "fourier_low": 0.5846487879753113,
+        "fourier_mixed": 0.4595211446285248,
+        "fourier_v2_fixed": 0.5242633819580078
+      }
+    },
+    "position_kernel": {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "full": [
+        1.0,
+        3.6135563874495347e-08,
+        2.9554300340350892e-08,
+        4.805550446462803e-08,
+        5.364714183997421e-08,
+        -1.8626327857873548e-07,
+        1.683821437836741e-07,
+        -1.1697584056946653e-07,
+        0.0
+      ],
+      "low": [
+        1.0,
+        0.8964104652404785,
+        0.6229196786880493,
+        0.2754576504230499,
+        -0.03173452615737915,
+        -0.21234720945358276,
+        -0.23943248391151428,
+        -0.14897064864635468,
+        -0.01605089381337166
+      ],
+      "mixed": [
+        1.0,
+        0.4478473663330078,
+        0.3104334771633148,
+        0.13664816319942474,
+        -0.015625014901161194,
+        -0.103255495429039,
+        -0.11372390389442444,
+        -0.06643833220005035,
+        0.0
+      ],
+      "v2_fixed": [
+        1.0,
+        0.42494845390319824,
+        0.41392892599105835,
+        0.3856375813484192,
+        0.32459306716918945,
+        0.3011716902256012,
+        0.2848362326622009,
+        0.2810482382774353,
+        0.2377026081085205
+      ]
+    },
+    "v2_byte_codebook_coherence": 0.06653647869825363
+  },
+  "models": [
+    {
+      "embedding": "dense",
+      "code_dim": 116,
+      "input_trainable_parameters": 7424,
+      "total_trainable_parameters": 109072,
+      "elapsed_seconds": 0.491358375,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 0.0416666679084301,
+        "deletion": 0.0,
+        "insertion": 0.10416666666666667,
+        "substitution": 0.0,
+        "transposition": 0.0625
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 3.0498502254486084,
+          "task_loss": 3.0498502254486084,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.0833333358168602,
+          "test_accuracy": 0.0520833320915699
+        },
+        {
+          "step": 200,
+          "loss": 0.003359975293278694,
+          "task_loss": 0.003359975293278694,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.0416666679084301
+        }
+      ]
+    },
+    {
+      "embedding": "kronecker",
+      "code_dim": 4096,
+      "input_trainable_parameters": 262144,
+      "total_trainable_parameters": 363792,
+      "elapsed_seconds": 0.687424375,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 0.953125,
+        "deletion": 0.8125,
+        "insertion": 1.0,
+        "substitution": 1.0,
+        "transposition": 1.0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 2.9783527851104736,
+          "task_loss": 2.9783527851104736,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.375,
+          "test_accuracy": 0.2239583283662796
+        },
+        {
+          "step": 200,
+          "loss": 0.0012712260941043496,
+          "task_loss": 0.0012712260941043496,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.953125
+        }
+      ]
+    },
+    {
+      "embedding": "fourier_full",
+      "code_dim": 128,
+      "input_trainable_parameters": 8192,
+      "total_trainable_parameters": 109840,
+      "elapsed_seconds": 0.528141666,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 0.9114583134651184,
+        "deletion": 0.8958333333333334,
+        "insertion": 0.8125,
+        "substitution": 1.0,
+        "transposition": 0.9375
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 3.0737624168395996,
+          "task_loss": 3.0737624168395996,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.1180555522441864,
+          "test_accuracy": 0.0989583358168602
+        },
+        {
+          "step": 200,
+          "loss": 0.0024667971301823854,
+          "task_loss": 0.0024667971301823854,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.9114583134651184
+        }
+      ]
+    },
+    {
+      "embedding": "fourier_low",
+      "code_dim": 128,
+      "input_trainable_parameters": 8192,
+      "total_trainable_parameters": 109840,
+      "elapsed_seconds": 0.5199104170000002,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 1.0,
+        "deletion": 1.0,
+        "insertion": 1.0,
+        "substitution": 1.0,
+        "transposition": 1.0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 3.014169931411743,
+          "task_loss": 3.014169931411743,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.2291666716337204,
+          "test_accuracy": 0.2708333432674408
+        },
+        {
+          "step": 200,
+          "loss": 0.0024625095538794994,
+          "task_loss": 0.0024625095538794994,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 1.0
+        }
+      ]
+    },
+    {
+      "embedding": "fourier_mixed",
+      "code_dim": 128,
+      "input_trainable_parameters": 8192,
+      "total_trainable_parameters": 109840,
+      "elapsed_seconds": 0.534419083,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 1.0,
+        "deletion": 1.0,
+        "insertion": 1.0,
+        "substitution": 1.0,
+        "transposition": 1.0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 3.0998196601867676,
+          "task_loss": 3.0998196601867676,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.1458333283662796,
+          "test_accuracy": 0.0729166641831398
+        },
+        {
+          "step": 200,
+          "loss": 0.0024595079012215137,
+          "task_loss": 0.0024595079012215137,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 1.0
+        }
+      ]
+    },
+    {
+      "embedding": "fourier_v2_fixed",
+      "code_dim": 197,
+      "input_trainable_parameters": 12608,
+      "total_trainable_parameters": 114256,
+      "elapsed_seconds": 0.5369127500000004,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 0.953125,
+        "deletion": 0.9375,
+        "insertion": 0.875,
+        "substitution": 1.0,
+        "transposition": 1.0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 3.03938627243042,
+          "task_loss": 3.03938627243042,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.1319444477558136,
+          "test_accuracy": 0.078125
+        },
+        {
+          "step": 200,
+          "loss": 0.002241438953205943,
+          "task_loss": 0.002241438953205943,
+          "spectrum_regularization": 0.0,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.953125
+        }
+      ],
+      "byte_codebook_coherence": 0.06653647869825363,
+      "position_kernel_0_to_8": [
+        1.0,
+        0.42494845390319824,
+        0.41392892599105835,
+        0.3856375813484192,
+        0.32459306716918945,
+        0.3011716902256012,
+        0.2848362326622009,
+        0.2810482382774353,
+        0.2377026081085205
+      ],
+      "frequency_max_absolute_shift": 0.0,
+      "embedding_policy": {
+        "type": "collision_safe_fourier_v2",
+        "reference_pos_dim": 16,
+        "n_frequencies": 64,
+        "fingerprint_bits": 64,
+        "fingerprint_seed": 2027,
+        "fingerprint_scale": 0.15,
+        "length_scale": 0.1,
+        "max_byte_length_observed": 10,
+        "projection_trainable": true,
+        "spectrum_trainable": false,
+        "residual_mlp_hidden": 0,
+        "surface_codec_sha256": "9d45097a8a6e15c3f8a5e5f9f0a9381782277a14fcb9364cd895329745526f44"
+      }
+    },
+    {
+      "embedding": "fourier_v2_learned",
+      "code_dim": 197,
+      "input_trainable_parameters": 12672,
+      "total_trainable_parameters": 114320,
+      "elapsed_seconds": 0.9115884169999999,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 0.9739583134651184,
+        "deletion": 0.8958333333333334,
+        "insertion": 1.0,
+        "substitution": 1.0,
+        "transposition": 1.0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 2.8895223140716553,
+          "task_loss": 2.888244152069092,
+          "spectrum_regularization": 0.06390321999788284,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 0.2708333432674408,
+          "test_accuracy": 0.1614583283662796
+        },
+        {
+          "step": 200,
+          "loss": 0.003507532412186265,
+          "task_loss": 0.0022441488690674305,
+          "spectrum_regularization": 0.06316918134689331,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.9739583134651184
+        }
+      ],
+      "byte_codebook_coherence": 0.06653647869825363,
+      "position_kernel_0_to_8": [
+        1.0,
+        0.4248979985713959,
+        0.41378724575042725,
+        0.38540756702423096,
+        0.3242477476596832,
+        0.3003388047218323,
+        0.2842535376548767,
+        0.2802231013774872,
+        0.23712106049060822
+      ],
+      "frequency_max_absolute_shift": 0.002934679388999939,
+      "embedding_policy": {
+        "type": "collision_safe_fourier_v2",
+        "reference_pos_dim": 16,
+        "n_frequencies": 64,
+        "fingerprint_bits": 64,
+        "fingerprint_seed": 2027,
+        "fingerprint_scale": 0.15,
+        "length_scale": 0.1,
+        "max_byte_length_observed": 10,
+        "projection_trainable": true,
+        "spectrum_trainable": true,
+        "residual_mlp_hidden": 0,
+        "surface_codec_sha256": "9d45097a8a6e15c3f8a5e5f9f0a9381782277a14fcb9364cd895329745526f44"
+      }
+    },
+    {
+      "embedding": "fourier_v2_learned_mlp",
+      "code_dim": 197,
+      "input_trainable_parameters": 46081,
+      "total_trainable_parameters": 147729,
+      "elapsed_seconds": 1.2177362500000006,
+      "train_accuracy": {
+        "overall": 1.0,
+        "train": 1.0
+      },
+      "test_accuracy": {
+        "overall": 0.9739583134651184,
+        "deletion": 1.0,
+        "insertion": 0.8958333333333334,
+        "substitution": 1.0,
+        "transposition": 1.0
+      },
+      "curve": [
+        {
+          "step": 1,
+          "loss": 2.946734666824341,
+          "task_loss": 2.9448535442352295,
+          "spectrum_regularization": 0.06390321999788284,
+          "contrastive_loss": 0.01206056959927082,
+          "train_accuracy": 0.2152777761220932,
+          "test_accuracy": 0.1510416716337204
+        },
+        {
+          "step": 200,
+          "loss": 0.0034700166434049606,
+          "task_loss": 0.0022076433524489403,
+          "spectrum_regularization": 0.06311867386102676,
+          "contrastive_loss": 0.0,
+          "train_accuracy": 1.0,
+          "test_accuracy": 0.9739583134651184
+        }
+      ],
+      "byte_codebook_coherence": 0.06653647869825363,
+      "position_kernel_0_to_8": [
+        1.0,
+        0.42497190833091736,
+        0.413882851600647,
+        0.3851485550403595,
+        0.32440686225891113,
+        0.3003776967525482,
+        0.2838060259819031,
+        0.2797030806541443,
+        0.23604445159435272
+      ],
+      "frequency_max_absolute_shift": 0.0024350881576538086,
+      "embedding_policy": {
+        "type": "collision_safe_fourier_v2",
+        "reference_pos_dim": 16,
+        "n_frequencies": 64,
+        "fingerprint_bits": 64,
+        "fingerprint_seed": 2027,
+        "fingerprint_scale": 0.15,
+        "length_scale": 0.1,
+        "max_byte_length_observed": 10,
+        "projection_trainable": true,
+        "spectrum_trainable": true,
+        "residual_mlp_hidden": 128,
+        "surface_codec_sha256": "9d45097a8a6e15c3f8a5e5f9f0a9381782277a14fcb9364cd895329745526f44"
+      }
+    }
+  ]
+}

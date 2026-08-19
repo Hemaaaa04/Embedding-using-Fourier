@@ -1,0 +1,164 @@
+{
+  "claim": "Effective rank is measured for the Fourier locality lane separately from the fingerprint-augmented code so identity features cannot mask the compression curve.",
+  "config": {
+    "words": 2000,
+    "language": "en",
+    "word_list": null,
+    "frequencies": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "fingerprint_bits": 64,
+    "pos_dim": 32,
+    "recurrence_bound": 10000,
+    "output": "results/rank_sweep.json"
+  },
+  "vocabulary": {
+    "source": "wordfreq:en:top_n_list",
+    "size": 2000
+  },
+  "sweep": [
+    {
+      "n_frequencies": 8,
+      "projection_parameters": 5440,
+      "local_lane": {
+        "dimension": 16,
+        "matrix_rank_float32": 16,
+        "effective_rank": 7.784017086029053,
+        "rank_ceiling": 16,
+        "effective_rank_fraction_of_ceiling": 0.4865010678768158
+      },
+      "combined_code": {
+        "dimension": 85,
+        "matrix_rank_float32": 85,
+        "effective_rank": 9.105181694030762,
+        "rank_ceiling": 85,
+        "effective_rank_fraction_of_ceiling": 0.10711978463565602
+      },
+      "combined_float32_collision_groups": 0,
+      "maximum_kernel_recurrence": 0.8392931222915649,
+      "maximum_kernel_recurrence_offset": 5940,
+      "minimum_recurrence_gap": 0.16070687770843506,
+      "elapsed_seconds": 0.04639829200000001
+    },
+    {
+      "n_frequencies": 16,
+      "projection_parameters": 6464,
+      "local_lane": {
+        "dimension": 32,
+        "matrix_rank_float32": 32,
+        "effective_rank": 14.838679313659668,
+        "rank_ceiling": 32,
+        "effective_rank_fraction_of_ceiling": 0.4637087285518646
+      },
+      "combined_code": {
+        "dimension": 101,
+        "matrix_rank_float32": 101,
+        "effective_rank": 17.035404205322266,
+        "rank_ceiling": 101,
+        "effective_rank_fraction_of_ceiling": 0.1686673683695274
+      },
+      "combined_float32_collision_groups": 0,
+      "maximum_kernel_recurrence": 0.6425004005432129,
+      "maximum_kernel_recurrence_offset": 1402,
+      "minimum_recurrence_gap": 0.3574995994567871,
+      "elapsed_seconds": 0.04377791599999992
+    },
+    {
+      "n_frequencies": 32,
+      "projection_parameters": 8512,
+      "local_lane": {
+        "dimension": 64,
+        "matrix_rank_float32": 64,
+        "effective_rank": 22.12783432006836,
+        "rank_ceiling": 64,
+        "effective_rank_fraction_of_ceiling": 0.3457474112510681
+      },
+      "combined_code": {
+        "dimension": 133,
+        "matrix_rank_float32": 132,
+        "effective_rank": 24.9835205078125,
+        "rank_ceiling": 133,
+        "effective_rank_fraction_of_ceiling": 0.18784601885573307
+      },
+      "combined_float32_collision_groups": 0,
+      "maximum_kernel_recurrence": 0.6376907825469971,
+      "maximum_kernel_recurrence_offset": 6336,
+      "minimum_recurrence_gap": 0.36230921745300293,
+      "elapsed_seconds": 0.05207079200000009
+    },
+    {
+      "n_frequencies": 64,
+      "projection_parameters": 12608,
+      "local_lane": {
+        "dimension": 128,
+        "matrix_rank_float32": 123,
+        "effective_rank": 34.5982551574707,
+        "rank_ceiling": 128,
+        "effective_rank_fraction_of_ceiling": 0.27029886841773987
+      },
+      "combined_code": {
+        "dimension": 197,
+        "matrix_rank_float32": 191,
+        "effective_rank": 38.50431823730469,
+        "rank_ceiling": 197,
+        "effective_rank_fraction_of_ceiling": 0.19545339206753648
+      },
+      "combined_float32_collision_groups": 0,
+      "maximum_kernel_recurrence": 0.5248537659645081,
+      "maximum_kernel_recurrence_offset": 5940,
+      "minimum_recurrence_gap": 0.47514623403549194,
+      "elapsed_seconds": 0.06119704199999998
+    },
+    {
+      "n_frequencies": 128,
+      "projection_parameters": 20800,
+      "local_lane": {
+        "dimension": 256,
+        "matrix_rank_float32": 202,
+        "effective_rank": 44.71726608276367,
+        "rank_ceiling": 256,
+        "effective_rank_fraction_of_ceiling": 0.1746768206357956
+      },
+      "combined_code": {
+        "dimension": 325,
+        "matrix_rank_float32": 269,
+        "effective_rank": 49.30979537963867,
+        "rank_ceiling": 325,
+        "effective_rank_fraction_of_ceiling": 0.15172244732196513
+      },
+      "combined_float32_collision_groups": 0,
+      "maximum_kernel_recurrence": 0.4951627552509308,
+      "maximum_kernel_recurrence_offset": 7098,
+      "minimum_recurrence_gap": 0.5048372447490692,
+      "elapsed_seconds": 0.08870041700000009
+    },
+    {
+      "n_frequencies": 256,
+      "projection_parameters": 37184,
+      "local_lane": {
+        "dimension": 512,
+        "matrix_rank_float32": 236,
+        "effective_rank": 51.492431640625,
+        "rank_ceiling": 512,
+        "effective_rank_fraction_of_ceiling": 0.1005711555480957
+      },
+      "combined_code": {
+        "dimension": 581,
+        "matrix_rank_float32": 303,
+        "effective_rank": 56.48540496826172,
+        "rank_ceiling": 581,
+        "effective_rank_fraction_of_ceiling": 0.0972210068300546
+      },
+      "combined_float32_collision_groups": 0,
+      "maximum_kernel_recurrence": 0.489094614982605,
+      "maximum_kernel_recurrence_offset": 7098,
+      "minimum_recurrence_gap": 0.510905385017395,
+      "elapsed_seconds": 0.15249004099999997
+    }
+  ]
+}

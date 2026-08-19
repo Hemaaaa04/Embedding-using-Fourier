@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive guide to collision-audited real Fourier byte embeddings.">
+  <meta name="theme-color" content="#071d1b">
+  <title>Real Fourier Embeddings · Interactive Research Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23071d1b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='38' fill='%237ae0c3'%3E%CE%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Real Fourier Embeddings home">
+      <span class="brand-mark">Φ</span>
+      <span><b>RFBE</b><small>research lab</small></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#idea">Idea</a>
+      <a href="#studio">Studio</a>
+      <a href="#spectrum">Spectrum</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <a class="header-cta" href="#studio">Try a word <span>↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Real-valued · vocabulary-independent · collision-audited</p>
+        <h1>A word can be an<br><em>interference pattern.</em></h1>
+        <p class="hero-lede">Give each UTF-8 byte a phase. Rotate that phase by the byte’s position. Add the waves. Then attach a small identity guard so locality never becomes silent collapse.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#studio">Open the live studio</a>
+          <a class="button button-quiet" href="#idea">Understand it in 90 seconds</a>
+        </div>
+        <div class="scope-note"><b>Research claim:</b> a compact code with controllable spelling locality—not a universal collision-free hash and not yet a full-scale language-model result.</div>
+      </div>
+
+      <div class="hero-machine" aria-label="Animated Fourier encoder overview">
+        <div class="machine-topline"><span>LIVE ENCODER</span><span class="live-dot">active</span></div>
+        <label class="hero-input-label" for="heroToken">Type any token</label>
+        <input id="heroToken" class="hero-input" value="network" maxlength="80" autocomplete="off" spellcheck="false">
+        <div id="heroBytes" class="hero-bytes" aria-live="polite"></div>
+        <canvas id="heroCanvas" aria-label="Animated wave bundle for the entered token"></canvas>
+        <div class="machine-output">
+          <div><small>real code</small><strong id="heroDimension">197D</strong></div>
+          <div><small>bytes read</small><strong id="heroByteCount">7 + EOS</strong></div>
+          <div><small>trainable codec</small><strong>projection</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-metrics" aria-label="Validated prototype metrics">
+        <div><strong>0</strong><span>exact collisions</span><small>5,000-word audit</small></div>
+        <div><strong>12.5M</strong><span>pairs scanned</span><small>streaming geometry test</small></div>
+        <div><strong>0.939</strong><span>maximum cosine</span><small>distinct combined codes</small></div>
+        <div><strong>1</strong><span>seed attempt</span><small>instrumented and logged</small></div>
+      </div>
+    </section>
+
+    <section id="idea" class="section shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow"><span></span> 01 · The idea</p>
+          <h2>From letters to waves,<br>without complex numbers</h2>
+        </div>
+        <p>Fourier sounds abstract, but the encoder needs only pairs of ordinary real numbers: <b>cosine</b> and <b>sine</b>. Together they describe one rotating arrow—a phasor.</p>
+      </div>
+
+      <div class="idea-flow" aria-label="Four-stage Fourier encoding flow">
+        <article>
+          <span class="step-number">01</span>
+          <div class="step-icon byte-icon">6e</div>
+          <h3>Read every byte</h3>
+          <p>The token becomes its complete UTF-8 byte stream. There is no fixed byte window.</p>
+          <code>b₀, b₁, …, bₗ₋₁</code>
+        </article>
+        <i class="flow-arrow" aria-hidden="true">→</i>
+        <article>
+          <span class="step-number">02</span>
+          <div class="step-icon phase-icon"><i></i></div>
+          <h3>Give identity a phase</h3>
+          <p>Each byte gets a deterministic, widely separated phase in every frequency channel.</p>
+          <code>φ(b, k)</code>
+        </article>
+        <i class="flow-arrow" aria-hidden="true">→</i>
+        <article>
+          <span class="step-number">03</span>
+          <div class="step-icon rotate-icon"><i></i><b>p</b></div>
+          <h3>Rotate by position</h3>
+          <p>Position changes phase. The same byte at positions 5 and 6 is related, but not identical.</p>
+          <code>φ(b, k) + pωₖ</code>
+        </article>
+        <i class="flow-arrow" aria-hidden="true">→</i>
+        <article>
+          <span class="step-number">04</span>
+          <div class="step-icon sum-icon">Σ</div>
+          <h3>Add the real waves</h3>
+          <p>Sum cosine and sine coordinates, normalize, then concatenate the safety lanes.</p>
+          <code>[cos-sum | sin-sum | guard]</code>
+        </article>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-main">
+          <span>local Fourier lane</span>
+          <strong>z<sub>k</sub>(s) = <span class="fraction"><i>1</i><i>√(L + 1)</i></span> Σ<sub>p=0</sub><sup>L</sup> [ cos(φ<sub>bₚ,k</sub> + pω<sub>k</sub>), sin(φ<sub>bₚ,k</sub> + pω<sub>k</sub>) ]</strong>
+        </div>
+        <div class="formula-legend">
+          <span><i class="dot mint"></i><b>bₚ</b> byte identity</span>
+          <span><i class="dot gold"></i><b>p</b> absolute position</span>
+          <span><i class="dot blue"></i><b>ωₖ</b> chosen frequency</span>
+          <span><i class="dot coral"></i><b>L</b> byte length; p=L is EOS</span>
+        </div>
+      </div>
+
+      <div class="lane-explainer">
+        <div class="lane-copy">
+          <p class="eyebrow"><span></span> The complete code</p>
+          <h3>Separate similarity from identity</h3>
+          <p>The wave lane answers “do these spellings look related?” The small guard lanes answer “are these exactly the same token?” One shared projection then learns how the Transformer should use both signals.</p>
+          <div class="projection-line"><span>fixed structured code</span><i>→</i><b>Linear(197, d<sub>model</sub>)</b><i>→</i><span>token embedding</span></div>
+        </div>
+        <div class="lane-visual" aria-label="Code lane dimensions">
+          <div class="lane local"><span><b>128D</b> local wave lane</span><small>2 × 64 frequencies</small></div>
+          <div class="lane identity"><span><b>64D</b> fingerprint</span><small>exact identity guard</small></div>
+          <div class="lane length"><span><b>5D</b> length</span><small>explicit boundary signal</small></div>
+          <div class="lane-brace"><span>197 fixed features</span><b>→ one learned projection</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="section studio-section">
+      <div class="shell">
+        <div class="section-intro light">
+          <div>
+            <p class="eyebrow"><span></span> 02 · Live studio</p>
+            <h2>Change the words.<br>Watch the geometry.</h2>
+          </div>
+          <p>This is a browser implementation of the construction—not a prerecorded animation. Edit either token or tune the spectrum.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-controls">
+            <div class="control-heading"><span>INPUT PAIR</span><small>UTF-8 · all bytes retained</small></div>
+            <label>Token A<input id="tokenA" value="network" maxlength="80" autocomplete="off" spellcheck="false"></label>
+            <label>Token B<input id="tokenB" value="netxwork" maxlength="80" autocomplete="off" spellcheck="false"></label>
+            <div class="presets" aria-label="Example token pairs">
+              <button type="button" class="active" data-preset="typo">Insertion typo</button>
+              <button type="button" data-preset="swap">Swap</button>
+              <button type="button" data-preset="anagram">Anagram</button>
+              <button type="button" data-preset="indic">Long UTF-8</button>
+            </div>
+            <div class="control-divider"></div>
+            <div class="slider-control">
+              <div><label for="studioLocality">Smooth-frequency share</label><output id="studioLocalityValue">50%</output></div>
+              <input id="studioLocality" type="range" min="0" max="100" value="50">
+              <div class="scale-labels"><span>order-sensitive</span><span>shift-local</span></div>
+            </div>
+            <div class="slider-control">
+              <div><label for="fingerprintStrength">Identity guard</label><output id="fingerprintValue">15%</output></div>
+              <input id="fingerprintStrength" type="range" min="0" max="25" value="15">
+              <div class="scale-labels"><span>pure geometry</span><span>strong identity</span></div>
+            </div>
+            <button id="resetStudio" type="button" class="reset-button">Reset experiment</button>
+          </div>
+
+          <div class="studio-output">
+            <div class="byte-comparison">
+              <div><span>A · <b id="byteCountA">7 bytes</b></span><div id="bytesA" class="byte-row"></div></div>
+              <div><span>B · <b id="byteCountB">8 bytes</b></span><div id="bytesB" class="byte-row"></div></div>
+            </div>
+            <div class="phasor-stage">
+              <canvas id="phasorCanvas" aria-label="Phasor addition for token A"></canvas>
+              <div class="phasor-key"><span><i></i>byte phasors</span><span><i></i>resultant</span></div>
+            </div>
+            <div class="similarity-result" id="similarityResult">
+              <div class="score-ring"><strong id="similarityValue">0.00</strong><span>cosine</span></div>
+              <div class="result-copy"><small id="resultKicker">RELATED + DISTINCT</small><strong id="resultText">A useful typo neighborhood</strong><p id="resultNote">The wave lanes remain close while the identity guard preserves a gap.</p></div>
+              <div class="gap-meter"><span>identity gap</span><div><i id="gapBar"></i></div><b id="gapValue">—</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spectrum" class="section shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow"><span></span> 03 · The research knob</p>
+          <h2>The spectrum defines<br>what “nearby” means</h2>
+        </div>
+        <p>The position kernel is the expected similarity of the same byte after it shifts by Δ places. Slow waves preserve nearby shifts; broad frequencies protect exact order.</p>
+      </div>
+
+      <div class="spectrum-grid">
+        <div class="spectrum-control-card">
+          <span class="card-label">SPECTRUM MIX</span>
+          <div class="big-readout"><strong id="localityPercent">50</strong><span>% smooth</span></div>
+          <input id="localitySlider" type="range" min="0" max="100" value="50" aria-describedby="spectrumDescription">
+          <div class="spectrum-scale"><span>strict order</span><i></i><span>typo locality</span></div>
+          <p id="spectrumDescription">A balanced bank keeps an order-sensitive backbone while allowing neighboring positions to remain related.</p>
+          <dl class="kernel-stats">
+            <div><dt>k(1)</dt><dd id="neighborMatch">0.00</dd><small>one-byte shift</small></div>
+            <div><dt>max k(Δ)</dt><dd id="recurrenceValue">0.00</dd><small>Δ = 2…64</small></div>
+            <div><dt>frequencies</dt><dd>64</dd><small>128 real coords</small></div>
+          </dl>
+        </div>
+        <div class="kernel-card">
+          <div class="card-top"><div><span>Position kernel</span><small>k(Δ) = K⁻¹ Σ cos(ωₖΔ)</small></div><div class="chart-legend"><span><i></i>similarity</span><span><i></i>zero</span></div></div>
+          <svg id="kernelChart" viewBox="0 0 760 360" role="img" aria-label="Position similarity as byte offset changes"></svg>
+        </div>
+      </div>
+
+      <div class="theorem-strip">
+        <div class="theorem-mark">∉ ℚ</div>
+        <div><span>Why the code does not repeat at a short fixed window</span><strong>If any ωₖ / 2π is irrational, there is no non-zero integer T for which every channel satisfies e<sup>iωₖT</sup> = 1.</strong></div>
+        <p>This removes an <em>exact finite period</em>. It does not promise that approximate recurrences are impossible, so the implementation measures them.</p>
+      </div>
+    </section>
+
+    <section id="evidence" class="section evidence-section">
+      <div class="shell">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow"><span></span> 04 · Evidence, scoped honestly</p>
+            <h2>Measure the failure modes,<br>not just the average</h2>
+          </div>
+          <p>Every headline below states its scope. These results validate the prototype’s mechanics and justify the next experiment; they are not a production-model claim.</p>
+        </div>
+
+        <div class="evidence-stat-grid">
+          <article><span>VOCABULARY AUDIT</span><strong>5,000</strong><p>frequency-ranked real English words</p><b class="pass">0 exact collisions</b></article>
+          <article><span>STREAMING SCAN</span><strong>12,497,500</strong><p>every distinct word pair, bounded memory</p><b class="pass">max cosine 0.939</b></article>
+          <article><span>REAL EDIT PAIRS</span><strong>5,151</strong><p>substitutions + insertion/deletions found in-vocabulary</p><b>plus swaps &amp; anagrams</b></article>
+          <article><span>RECURRENCE TEST</span><strong>&lt; 0.99</strong><p>largest kernel recurrence over offsets 1…4,096</p><b class="pass">test enforced</b></article>
+        </div>
+
+        <div class="evidence-panels">
+          <article class="rank-panel">
+            <div class="card-top"><div><span>How much rank does K buy?</span><small>2,000 words · effective Gram rank</small></div><output id="rankReadout">K=64 · 38.50 rank</output></div>
+            <svg id="rankChart" viewBox="0 0 760 340" role="img" aria-label="Effective rank as Fourier width increases"></svg>
+            <div id="rankButtons" class="rank-buttons" aria-label="Select frequency count"></div>
+          </article>
+          <article class="training-panel">
+            <div class="card-top"><div><span>Tiny Transformer check</span><small>held-out typo classification · fixed seed</small></div><span class="caveat-pill">pedagogical</span></div>
+            <div class="training-bars">
+              <div><label><span>Fixed spectrum</span><b>95.31%</b></label><i><span style="--score:95.31%"></span></i><small>12,608 input parameters</small></div>
+              <div><label><span>Learned spectrum</span><b>97.40%</b></label><i><span style="--score:97.4%"></span></i><small>+64 bounded frequency deltas</small></div>
+            </div>
+            <div class="experiment-conclusion"><span>What changed?</span><p>Letting the spectrum move inside a small bounded range improved this controlled task by <b>2.09 points</b>. The regularizer preserves frequency diversity and the target locality shape.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" class="section shell">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow"><span></span> 05 · Safety contract</p>
+          <h2>What the solution guarantees—<br>and what it does not</h2>
+        </div>
+        <p>Compression creates interference. Good research makes that trade-off visible, auditable, and falsifiable.</p>
+      </div>
+
+      <div class="contract-grid">
+        <article class="contract-card yes">
+          <span>DESIGNED IN</span>
+          <ul>
+            <li><i>✓</i><div><b>Every UTF-8 byte is encoded</b><small>No hard prefix truncation boundary.</small></div></li>
+            <li><i>✓</i><div><b>EOS and length are explicit</b><small>Boundaries do not rely on amplitude alone.</small></div></li>
+            <li><i>✓</i><div><b>Identity seed is audited</b><small>Seed, offset, and attempts are checkpoint metadata.</small></div></li>
+            <li><i>✓</i><div><b>Projection remains trainable</b><small>The input adapter can follow mixture shifts.</small></div></li>
+          </ul>
+        </article>
+        <article class="contract-card no">
+          <span>NOT CLAIMED</span>
+          <ul>
+            <li><i>×</i><div><b>Universal collision freedom</b><small>Zero collisions applies only to the vocabulary that was audited.</small></div></li>
+            <li><i>×</i><div><b>Exact preservation of all inner products</b><small>A compressed Gram matrix has limited rank.</small></div></li>
+            <li><i>×</i><div><b>Full language-model superiority</b><small>The current training benchmark is deliberately small.</small></div></li>
+            <li><i>×</i><div><b>Free vocabulary decoding</b><small>Exact output scoring can still cost O(Vd).</small></div></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="decision-card">
+        <div><p class="eyebrow"><span></span> Recommended next experiment</p><h3>Scale the evidence, not the feature count.</h3></div>
+        <ol>
+          <li><b>1</b><span>Audit the target multilingual vocabulary and all deployment precisions.</span></li>
+          <li><b>2</b><span>Sweep K and the smooth-frequency share against typo, morphology, and anagram sets.</span></li>
+          <li><b>3</b><span>Train fixed versus bounded-learned spectra in the same autoregressive model.</span></li>
+          <li><b>4</b><span>Log codec hash, seed search, spectrum, projection state, and mixture schedule.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="shell">
+        <p class="eyebrow"><span></span> The solution in one sentence</p>
+        <blockquote>Let waves express spelling locality.<br><em>Let a small guard preserve identity.</em></blockquote>
+        <a class="button button-primary light-button" href="#studio">Experiment with the encoder ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span><b>RFBE</b> · real Fourier byte embeddings</span>
+    <span>Interactive companion to the executable prototype</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
